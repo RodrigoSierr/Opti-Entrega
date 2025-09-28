@@ -1,0 +1,32 @@
+{
+  "name": "opti-sistema-optica",
+  "version": "1.2.0",
+  "description": "Sistema de gestión para óptica",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --prefix-colors \"bgBlue.bold,bgMagenta.bold\" --names \"SERVER,CLIENT\" \"npm run server\" \"npm run client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm start --prefix client",
+    "server": "npm run dev --prefix server",
+    "client": "npm start --prefix client",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "npm install --no-audit --no-fund --prefix server && npm run build --prefix server",
+    "build:client": "npm install --no-audit --no-fund --prefix client && npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "install-all": "npm install --no-audit --no-fund && npm install --no-audit --no-fund --prefix server && npm install --no-audit --no-fund --prefix client",
+    "reset-db": "node tools/reset-db.js",
+    "quick-start": "npm run install-all && npm run dev"
+  },
+  "keywords": [
+    "optica",
+    "gestion",
+    "pacientes",
+    "examenes"
+  ],
+  "author": "Opti Sistema",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.1.10"
+  }
+}
