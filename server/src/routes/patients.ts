@@ -35,7 +35,7 @@ router.get('/:id', (req: Request, res: Response) => {
 
 // POST - Crear nuevo paciente
 router.post('/', (req: Request, res: Response) => {
-  const { nombre, telefono, edad, fecha }: Patient = req.body;
+  const { nombre, telefono, edad, ocupacion, fecha }: Patient = req.body;
   
   if (!nombre || !telefono || !edad || !fecha) {
     return res.status(400).json({ 
@@ -44,11 +44,11 @@ router.post('/', (req: Request, res: Response) => {
   }
   
   const query = `
-    INSERT INTO patients (nombre, telefono, edad, fecha)
-    VALUES (?, ?, ?, ?)
+    INSERT INTO patients (nombre, telefono, edad, ocupacion, fecha)
+    VALUES (?, ?, ?, ?, ?)
   `;
   
-  db.run(query, [nombre, telefono, edad, fecha], function(err) {
+  db.run(query, [nombre, telefono, edad, ocupacion || '', fecha], function(err) {
     if (err) {
       return res.status(500).json({ error: 'Error creando paciente' });
     }
@@ -58,6 +58,7 @@ router.post('/', (req: Request, res: Response) => {
       nombre,
       telefono,
       edad,
+      ocupacion: ocupacion || '',
       fecha,
       message: 'Paciente creado exitosamente'
     });
@@ -67,7 +68,7 @@ router.post('/', (req: Request, res: Response) => {
 // PUT - Actualizar paciente
 router.put('/:id', (req: Request, res: Response) => {
   const { id } = req.params;
-  const { nombre, telefono, edad, fecha }: Patient = req.body;
+  const { nombre, telefono, edad, ocupacion, fecha }: Patient = req.body;
   
   if (!nombre || !telefono || !edad || !fecha) {
     return res.status(400).json({ 
@@ -77,11 +78,11 @@ router.put('/:id', (req: Request, res: Response) => {
   
   const query = `
     UPDATE patients 
-    SET nombre = ?, telefono = ?, edad = ?, fecha = ?
+    SET nombre = ?, telefono = ?, edad = ?, ocupacion = ?, fecha = ?
     WHERE id = ?
   `;
   
-  db.run(query, [nombre, telefono, edad, fecha, id], function(err) {
+  db.run(query, [nombre, telefono, edad, ocupacion || '', fecha, id], function(err) {
     if (err) {
       return res.status(500).json({ error: 'Error actualizando paciente' });
     }
@@ -94,6 +95,7 @@ router.put('/:id', (req: Request, res: Response) => {
       nombre,
       telefono,
       edad,
+      ocupacion: ocupacion || '',
       fecha,
       message: 'Paciente actualizado exitosamente'
     });

@@ -32,7 +32,11 @@ interface Exam {
   // Datos administrativos
   ot: string;
   montura: string;
-  luna: string;
+  montura_precio: number;
+  tipo_pago: string;
+  producto1: string;
+  producto2: string;
+  producto_precio: number;
   laboratorio: string;
   especialista: string;
   total: number;
@@ -74,7 +78,11 @@ const EditExam: React.FC = () => {
     // Datos administrativos
     ot: '',
     montura: '',
-    luna: '',
+    montura_precio: 0,
+    tipo_pago: '',
+    producto1: '',
+    producto2: '',
+    producto_precio: 0,
     laboratorio: '',
     especialista: '',
     total: 0,
@@ -109,7 +117,11 @@ const EditExam: React.FC = () => {
         observaciones: examData.observaciones || '',
         ot: examData.ot || '',
         montura: examData.montura || '',
-        luna: examData.luna || '',
+        montura_precio: examData.montura_precio || 0,
+        tipo_pago: examData.tipo_pago || '',
+        producto1: examData.producto1 || '',
+        producto2: examData.producto2 || '',
+        producto_precio: examData.producto_precio || 0,
         laboratorio: examData.laboratorio || '',
         especialista: examData.especialista || '',
         total: examData.total || 0,
@@ -137,7 +149,9 @@ const EditExam: React.FC = () => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: name === 'montura_precio' || name === 'producto_precio' || name === 'total' 
+        ? parseFloat(value) || 0 
+        : value
     }));
   };
 
@@ -447,14 +461,66 @@ const EditExam: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">LUNA:</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">PRECIO MONTURA:</label>
+                  <input
+                    type="number"
+                    name="montura_precio"
+                    value={formData.montura_precio}
+                    onChange={handleInputChange}
+                    step="0.01"
+                    min="0"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    placeholder="0.00"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">TIPO DE PAGO:</label>
+                  <select
+                    name="tipo_pago"
+                    value={formData.tipo_pago}
+                    onChange={handleInputChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  >
+                    <option value="">Seleccionar tipo de pago</option>
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Cheque">Cheque</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">PRODUCTO 1:</label>
                   <input
                     type="text"
-                    name="luna"
-                    value={formData.luna}
+                    name="producto1"
+                    value={formData.producto1}
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                     placeholder=""
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">PRODUCTO 2:</label>
+                  <input
+                    type="text"
+                    name="producto2"
+                    value={formData.producto2}
+                    onChange={handleInputChange}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    placeholder=""
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">PRECIO PRODUCTO:</label>
+                  <input
+                    type="number"
+                    name="producto_precio"
+                    value={formData.producto_precio}
+                    onChange={handleInputChange}
+                    step="0.01"
+                    min="0"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    placeholder="0.00"
                   />
                 </div>
                 <div>

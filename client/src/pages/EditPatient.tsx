@@ -8,6 +8,7 @@ interface Patient {
   nombre: string;
   telefono: string;
   edad: number;
+  ocupacion: string;
   fecha: string;
 }
 
@@ -21,6 +22,7 @@ const EditPatient: React.FC = () => {
     nombre: '',
     telefono: '',
     edad: 0,
+    ocupacion: '',
     fecha: ''
   });
 
@@ -58,7 +60,7 @@ const EditPatient: React.FC = () => {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setPatient(prev => ({
       ...prev,
@@ -144,6 +146,22 @@ const EditPatient: React.FC = () => {
                 max="120"
                 className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500"
                 placeholder="35"
+              />
+            </div>
+
+            {/* Ocupación */}
+            <div>
+              <label htmlFor="ocupacion" className="block text-sm font-medium text-gray-700 mb-2">
+                Ocupación
+              </label>
+              <input
+                type="text"
+                id="ocupacion"
+                name="ocupacion"
+                value={patient.ocupacion}
+                onChange={handleChange}
+                className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500"
+                placeholder="Ej: Ingeniero, Médico, Estudiante..."
               />
             </div>
 

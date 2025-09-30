@@ -9,12 +9,13 @@ const NewPatient: React.FC = () => {
     nombre: '',
     telefono: '',
     edad: '',
+    ocupacion: '',
     fecha: new Date().toISOString().split('T')[0]
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -116,6 +117,22 @@ const NewPatient: React.FC = () => {
               max="120"
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               placeholder="Ej: 25"
+            />
+          </div>
+
+          {/* Ocupación */}
+          <div>
+            <label htmlFor="ocupacion" className="block text-sm font-medium text-gray-700 mb-2">
+              Ocupación
+            </label>
+            <input
+              type="text"
+              id="ocupacion"
+              name="ocupacion"
+              value={formData.ocupacion}
+              onChange={handleChange}
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              placeholder="Ej: Ingeniero, Médico, Estudiante..."
             />
           </div>
 

@@ -7,6 +7,7 @@ export interface Patient {
   nombre: string;
   telefono: string;
   edad: number;
+  ocupacion: string;
   fecha: string;
   created_at?: string;
 }
@@ -47,7 +48,11 @@ export interface Exam {
   // Datos administrativos
   ot: string;
   montura: string;
-  luna: string;
+  montura_precio: number;
+  tipo_pago: string;
+  producto1: string;
+  producto2: string;
+  producto_precio: number;
   laboratorio: string;
   especialista: string;
   total: number;
@@ -70,6 +75,7 @@ export const initDatabase = (): Promise<void> => {
           nombre TEXT NOT NULL,
           telefono TEXT NOT NULL,
           edad INTEGER NOT NULL,
+          ocupacion TEXT,
           fecha TEXT NOT NULL,
           created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )
@@ -97,7 +103,11 @@ export const initDatabase = (): Promise<void> => {
           observaciones TEXT,
           ot TEXT,
           montura TEXT,
-          luna TEXT,
+          montura_precio REAL,
+          tipo_pago TEXT,
+          producto1 TEXT,
+          producto2 TEXT,
+          producto_precio REAL,
           laboratorio TEXT,
           especialista TEXT,
           total REAL,

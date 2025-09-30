@@ -90,6 +90,12 @@ out
 # Nuxt.js build / generate output
 .nuxt
 dist
+# Ignore server build output and sqlite database
+server/dist/
+server/opti.db
+
+# Ignore client production build
+client/build/
 
 # Gatsby files
 .cache/

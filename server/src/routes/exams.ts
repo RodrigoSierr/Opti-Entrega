@@ -83,7 +83,11 @@ router.post('/', (req: Request, res: Response) => {
     observaciones,
     ot,
     montura,
-    luna,
+    montura_precio,
+    tipo_pago,
+    producto1,
+    producto2,
+    producto_precio,
     laboratorio,
     especialista,
     total,
@@ -102,16 +106,16 @@ router.post('/', (req: Request, res: Response) => {
     INSERT INTO exams (
       patient_id, od_lejos_esfera, od_lejos_cilindro, od_lejos_eje, od_lejos_prisma, od_lejos_av,
       oi_lejos_esfera, oi_lejos_cilindro, oi_lejos_eje, oi_lejos_prisma, oi_lejos_av,
-      add_inter, add_cerca, dip, altura, observaciones, ot, montura, luna, laboratorio,
+      add_inter, add_cerca, dip, altura, observaciones, ot, montura, montura_precio, tipo_pago, producto1, producto2, producto_precio, laboratorio,
       especialista, total, medida_anterior_od, medida_anterior_oi, fecha_examen
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
   
   const values = [
     patient_id, od_lejos_esfera, od_lejos_cilindro, od_lejos_eje, od_lejos_prisma, od_lejos_av,
     oi_lejos_esfera, oi_lejos_cilindro, oi_lejos_eje, oi_lejos_prisma, oi_lejos_av,
-    add_inter, add_cerca, dip, altura, observaciones, ot, montura, luna, laboratorio,
+    add_inter, add_cerca, dip, altura, observaciones, ot, montura, montura_precio, tipo_pago, producto1, producto2, producto_precio, laboratorio,
     especialista, total, medida_anterior_od, medida_anterior_oi, fecha_examen
   ];
   
@@ -151,7 +155,11 @@ router.put('/:id', (req: Request, res: Response) => {
     observaciones,
     ot,
     montura,
-    luna,
+    montura_precio,
+    tipo_pago,
+    producto1,
+    producto2,
+    producto_precio,
     laboratorio,
     especialista,
     total,
@@ -170,7 +178,7 @@ router.put('/:id', (req: Request, res: Response) => {
     UPDATE exams 
     SET patient_id = ?, od_lejos_esfera = ?, od_lejos_cilindro = ?, od_lejos_eje = ?, od_lejos_prisma = ?, od_lejos_av = ?,
         oi_lejos_esfera = ?, oi_lejos_cilindro = ?, oi_lejos_eje = ?, oi_lejos_prisma = ?, oi_lejos_av = ?,
-        add_inter = ?, add_cerca = ?, dip = ?, altura = ?, observaciones = ?, ot = ?, montura = ?, luna = ?, laboratorio = ?,
+        add_inter = ?, add_cerca = ?, dip = ?, altura = ?, observaciones = ?, ot = ?, montura = ?, montura_precio = ?, tipo_pago = ?, producto1 = ?, producto2 = ?, producto_precio = ?, laboratorio = ?,
         especialista = ?, total = ?, medida_anterior_od = ?, medida_anterior_oi = ?, fecha_examen = ?
     WHERE id = ?
   `;
@@ -178,7 +186,7 @@ router.put('/:id', (req: Request, res: Response) => {
   const values = [
     patient_id, od_lejos_esfera, od_lejos_cilindro, od_lejos_eje, od_lejos_prisma, od_lejos_av,
     oi_lejos_esfera, oi_lejos_cilindro, oi_lejos_eje, oi_lejos_prisma, oi_lejos_av,
-    add_inter, add_cerca, dip, altura, observaciones, ot, montura, luna, laboratorio,
+    add_inter, add_cerca, dip, altura, observaciones, ot, montura, montura_precio, tipo_pago, producto1, producto2, producto_precio, laboratorio,
     especialista, total, medida_anterior_od, medida_anterior_oi, fecha_examen, id
   ];
   

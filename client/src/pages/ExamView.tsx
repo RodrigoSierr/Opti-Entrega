@@ -32,7 +32,11 @@ interface Exam {
   // Datos administrativos
   ot: string;
   montura: string;
-  luna: string;
+  montura_precio: number;
+  tipo_pago: string;
+  producto1: string;
+  producto2: string;
+  producto_precio: number;
   laboratorio: string;
   especialista: string;
   total: number;
@@ -282,8 +286,24 @@ const ExamView: React.FC = () => {
               <p className="text-lg text-gray-900">{exam.montura || '-'}</p>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">LUNA:</label>
-              <p className="text-lg text-gray-900">{exam.luna || '-'}</p>
+              <label className="block text-sm font-medium text-gray-700 mb-1">PRECIO MONTURA:</label>
+              <p className="text-lg text-gray-900">{exam.montura_precio ? formatCurrency(exam.montura_precio) : '-'}</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">TIPO DE PAGO:</label>
+              <p className="text-lg text-gray-900">{exam.tipo_pago || '-'}</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">PRODUCTO 1:</label>
+              <p className="text-lg text-gray-900">{exam.producto1 || '-'}</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">PRODUCTO 2:</label>
+              <p className="text-lg text-gray-900">{exam.producto2 || '-'}</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">PRECIO PRODUCTO:</label>
+              <p className="text-lg text-gray-900">{exam.producto_precio ? formatCurrency(exam.producto_precio) : '-'}</p>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">LABORATORIO:</label>

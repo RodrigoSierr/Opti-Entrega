@@ -8,6 +8,7 @@ interface Patient {
   nombre: string;
   telefono: string;
   edad: number;
+  ocupacion: string;
   fecha: string;
   created_at: string;
 }
@@ -38,7 +39,11 @@ interface Prescription {
   // Datos administrativos
   ot: string;
   montura: string;
-  luna: string;
+  montura_precio: number;
+  tipo_pago: string;
+  producto1: string;
+  producto2: string;
+  producto_precio: number;
   laboratorio: string;
   especialista: string;
   total: number;
@@ -270,12 +275,12 @@ const PatientPrescription: React.FC = () => {
                       <h5 className="text-md font-semibold text-gray-900 mb-3">Montos</h5>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Monto Luna</label>
-                          <p className="text-lg text-gray-900">{prescription.luna || 'N/A'}</p>
+                          <label className="block text-sm font-medium text-gray-700">Precio Montura</label>
+                          <p className="text-lg text-gray-900">{prescription.montura_precio ? formatCurrency(prescription.montura_precio) : 'N/A'}</p>
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700">Monto Montura</label>
-                          <p className="text-lg text-gray-900">{prescription.montura || 'N/A'}</p>
+                          <label className="block text-sm font-medium text-gray-700">Precio Producto</label>
+                          <p className="text-lg text-gray-900">{prescription.producto_precio ? formatCurrency(prescription.producto_precio) : 'N/A'}</p>
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-gray-700">Monto Total</label>

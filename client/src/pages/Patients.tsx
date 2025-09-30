@@ -8,6 +8,7 @@ interface Patient {
   nombre: string;
   telefono: string;
   edad: number;
+  ocupacion: string;
   fecha: string;
   created_at: string;
 }
@@ -25,7 +26,8 @@ const Patients: React.FC = () => {
   useEffect(() => {
     const filtered = patients.filter(patient =>
       patient.nombre.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      patient.telefono.includes(searchTerm)
+      patient.telefono.includes(searchTerm) ||
+      (patient.ocupacion && patient.ocupacion.toLowerCase().includes(searchTerm.toLowerCase()))
     );
     setFilteredPatients(filtered);
   }, [searchTerm, patients]);
@@ -85,7 +87,7 @@ const Patients: React.FC = () => {
         </div>
         <input
           type="text"
-          placeholder="Buscar pacientes por nombre o teléfono..."
+          placeholder="Buscar pacientes por nombre, teléfono u ocupación..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-primary-500 focus:border-primary-500"
@@ -115,6 +117,9 @@ const Patients: React.FC = () => {
                     Edad
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Ocupación
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Fecha Registro
                   </th>
                   <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -133,6 +138,9 @@ const Patients: React.FC = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900">{patient.edad} años</div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-900">{patient.ocupacion || '-'}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900">
